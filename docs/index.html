@@ -26,7 +26,7 @@
 <meta name="citation_author" content="GPT 6.3 Astra">
 <meta name="citation_publication_date" content="2026/12/29">
 <meta name="citation_pdf_url" content="https://phyous.github.io/sensor-arrays/paper.pdf">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="explore.js" defer></script>
 <noscript><style>.orbit{display:none}.chapters{padding-top:0}.chapter .hint{display:none}.narrative{display:block;max-width:680px}.chapter,.intro{min-height:auto;padding-block:48px}</style></noscript>
 </head>
@@ -50,7 +50,7 @@
       <div class="eyebrow"><span class="dash"></span>Signal processing</div>
       <h1 id="heading">20 receivers.<br><em>72 distances.</em></h1>
       <p>We found a way to space 20 antennas so they still cover every distance from 1 to 72 if any one in the middle breaks. A published layout reached 66. Those extra distances can help tell two nearby signals apart.</p>
-      <div class="actions"><a class="cta" href="#story">Try breaking one <svg class="ic"><use href="#down"/></svg></a><a class="link" href="paper.pdf">Paper <span>PDF</span> <svg class="ic"><use href="#ne"/></svg></a></div>
+      <div class="actions"><a class="cta" href="#story">Try breaking one <svg class="ic"><use href="#down"/></svg></a><a class="link" href="#why-this-matters">Why this matters <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a></div>
       <div class="status"><span></span>Research draft · Awaiting independent review</div>
     </section>
     <figure class="orbit" aria-label="Arcs connect receivers on a line. Lit squares show the distances still available after a failure.">
@@ -74,11 +74,12 @@
     </div>
   </div>
 </div>
-<section class="evidence" id="checks">
+<section class="evidence" id="why-this-matters" aria-labelledby="why-heading">
   <div class="wrap split">
-    <div class="aside"><div class="eyebrow"><span class="dash"></span>Why it matters</div><h2>Could we hear two signals instead of one?</h2></div>
-    <div class="body"><p class="lead">In a computer test with two very close signals, our layout picked out both in 2,160 of 2,304 attempts. The published one managed 995.</p>
-      <p>We simulated two sources about 0.46° apart near straight ahead. One interior receiver was out. We used the same virtual signals and noise for each layout, with the receivers carefully calibrated.</p>
+    <div class="aside"><div class="eyebrow"><span class="dash"></span>Why this matters</div><h2 id="why-heading">Can you tell two transmitters apart?</h2></div>
+    <div class="body"><p class="lead">Two radio transmitters in almost the same direction can look like a single source. If you have room to spread out the antennas, moving them could help you spot both without buying more.</p>
+      <p>It also gives you a backup for every spacing if an interior antenna fails. You’d still need to protect both ends.</p>
+      <p>We simulated two sources about 0.46° apart near straight ahead. One interior receiver was out. We used the same virtual signals and noise for each layout, with the receivers carefully calibrated. Our layout picked out both sources in <strong>2,160 of 2,304 attempts</strong>. The published one managed 995.</p>
 <div class="scores" aria-label="Success rates in the close-signal simulation">
   <div>Our example · 72 units <strong>93.75%</strong></div><i style="--w:93.75%"></i>
   <div>Another strong design · 66 units <strong>65.54%</strong></div><i style="--w:65.54%"></i>
@@ -90,7 +91,7 @@
     </div>
   </div>
 </section>
-<section class="evidence">
+<section id="checks" class="evidence">
   <div class="wrap split">
     <div class="aside"><div class="eyebrow"><span class="dash"></span>How we checked</div><h2>Why stop at 72?</h2></div>
     <div class="body"><p class="lead">Showing a layout works is easy. Ruling out every longer layout took a search.</p>
