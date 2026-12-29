@@ -1,0 +1,224 @@
+\input{style.tex}
+\newcommand{\running}{Linear arrays under one receiver failure}
+\hypersetup{pdftitle={Maximum aperture of robust linear arrays with up to 21 receivers}}
+\newcommand{\C}{\mathcal C}
+\begin{document}
+\byline{Maximum aperture of robust linear arrays\\with up to 21 receivers}
+\begin{abstract}
+We enumerate linear arrays of integer coordinates whose difference sets remain complete after any one interior receiver fails. For 16 through 21 receivers the maximum apertures are respectively 47, 53, 59, 66, 72 and 79. Up to reflection we find two, one, one, two, four and three maximizing layouts. We compare 156,001 robust twenty-receiver designs at apertures 66 through 72 in a two-source direction-finding model. A geometric advantage under a fixed spacing unit reverses under a fixed physical length for one worst-case information bound. We report simulations and exact failure probabilities to separate these performance criteria.
+\end{abstract}
+
+\section{The design problem}
+A receiver at $s$ and one at $t$ sample the spatial covariance at separation $s-t$ under a far-field model. Multiple pairs can supply the same measurement. Losing a receiver simultaneously destroys every pair containing it. How far can an array extend while still supplying every separation after any one interior failure?
+
+Write $S\subseteq\{0,\ldots,L\}$ with $|S|=N$ and $0,L\in S$. Put $\Delta S=\{s-t:s,t\in S\}$. Call $S$ robust if
+\[
+   \Delta(S\setminus\{v\})=\{-L,\ldots,L\}
+       \quad\text{for every }v\in S\setminus\{0,L\}.
+\]
+The endpoints are protected since either loss would destroy lag $L$. Coordinates are distinct. The objective is the largest integer $L$ at fixed $N$. We identify reflections $S\mapsto L-S$ when reporting classes.
+
+Liu and Vaidyanathan \cite{lv} formulated robust minimum redundancy arrays. Kunchala and Patwari \cite[Tables 5--7]{kp} give optima through $N=15$ and feasible designs above that range, explicitly leaving the exclusion of $L=48$ at $N=16$ unresolved. Patwari et al.\ \cite[Table 4]{pr} give a second set of examples under additional placement restrictions.
+\begin{theorem}[Computer-assisted]\label{main}
+For $16\le N\le21$ the maxima and class counts are as stated in the abstract and Table~\ref{results}. Every layout at each of these maxima is included in the accompanying census.
+\end{theorem}
+The claim is a finite classification under the specified lattice model. It makes no assertion of continuous-position optimality. The performance comparisons in Sections 4 and 5 are model dependent.
+
+\newpage
+\section{An exhaustive enumeration}
+For $0<d<L$ let $E_d$ be the set of pairs of sites in $S$ separated by $d$ and let $w_d=|E_d|$. Necessarily $w_d\ge2$ since a single pair contains at least one unprotected site. When there are exactly two pairs their common middle receiver, if present, is essential. Three pairs cannot all contain one site because only two sites are at distance $d$ from it. Hence each lag below $L$ must have two disjoint pairs, and this condition is sufficient. Counting pairs gives
+\[
+     2L-1\le {N\choose 2}.
+\]
+Twofold multiplicity by itself can fail the deletion criterion \cite{zhu,kp}. For example, $S=\{0,1,2,3,6,7\}$ has at least two pairs for every positive lag below 7. But removing 3 destroys both pairs at lag 3, namely $(0,3)$ and $(3,6)$.
+
+\subsection*{The search tree}
+Start with the endpoints present. At depth $k=1,2,\ldots$ decide both $k$ and $L-k$. If fewer sites are open than needed, discard the branch. While at least three placements remain these two positions are distinct. The only possible first endpoints of a pair at distance $L-k$ lie in $[0,k]$ and the second endpoints in $[L-k,L]$. All such pairs have therefore been decided after this step. An extension with $w_{L-k}<2$ can be discarded. Equivalently, before this step, zero existing pairs force both positions, one forces at least one, and two allow any subset. Each new position supplies a pair with the opposite endpoint.
+
+\begin{lemma}\label{finish}
+Let $S_0$ denote the placed receivers, $U$ the open sites and $D$ the positive lags below $L$ absent from $\Delta S_0$. With one receiver left, $D$ must be empty. With two left, both must belong to
+\[
+    U\cap \bigcap_{d\in D} \big((S_0+d)\cup(S_0-d)\big).
+\]
+\end{lemma}
+\begin{proof}
+The final receiver may fail. With two remaining, delete either of them. The other must then supply every absent lag using a receiver of $S_0$. This works in both orders.
+\end{proof}
+
+At this point try all remaining subsets allowed by Lemma~\ref{finish}. Check every completed candidate by counting pairs and then deleting interior receivers one by one. Every feasible placement follows exactly one branch and reaches its leaf. All pruning rules are necessary conditions. This proves completeness for one aperture without a monotonicity assumption across apertures.
+
+\newpage
+\subsection*{Exclusion of larger apertures}
+For each $N=6,\ldots,20$ we tested the reported maximum and every larger integer up to the pair bound. For $N=21$ we ran through $L=90$ and excluded $91\le L\le105$ by the following integer test. Take $z=(4L+9i)/(4L-9i)$. Since $|z|=1$,
+\[
+ 0\le\left|\sum_{s\in S}z^s\right|^2
+ = N^2-2\sum_{d=1}^{L} w_d (1-\Re z^d)
+ \le N^2-4\sum_{d=1}^{L-1}(1-\Re z^d)-2(1-\Re z^L).
+\]
+The last expression is negative at all fifteen specified integers. The choice of $z$ is a convenient test point. Both direct rational complex powers and the real cosine recurrence give the signs exactly. The search and these exclusions yield Table~\ref{results}, completing the computational part of Theorem~\ref{main}.
+
+\begin{table}[h]
+\centering\small
+\caption{Aperture and count. The prior columns are the robust examples of Tables 5--7 in \cite{kp} and Table 4 in \cite{pr}. Dashes mean that a value was not used. The last two columns count layouts at our maximum before and after identifying reflection.}
+\label{results}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$N$&\cite{kp}&\cite{pr}&Maximum $L$&Oriented&Classes\\
+\midrule
+6&6&--&6&3&2\\
+7&9&--&9&4&2\\
+8&12&--&12&4&2\\
+9&15&--&15&2&1\\
+10&19&--&19&4&2\\
+11&22&--&22&28&14\\
+12&26&--&26&40&20\\
+13&32&--&32&2&1\\
+14&36&--&36&4&2\\
+15&42&41&42&2&1\\
+\midrule
+16&47&46&47&4&2\\
+17&51&48&53&2&1\\
+18&56&54&59&2&1\\
+19&61&57&66&4&2\\
+20&66&62&72&8&4\\
+21&--&--&79&6&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The extrapolated patterns in Fig.~2 of \cite{kp} also suggest 52 and 62 at $N=17,19$. Both lie below the corresponding maxima here. For example, one 21-site solution is
+\[
+\{0,1,2,3,12,13,14,15,32,47,48,50,52,54,56,70,71,74,75,78,79\}.
+\]
+The supplement records all solutions in both orientations, including the three reflection classes at $N=21$.
+
+\newpage
+\section{Four optimal designs with twenty receivers}
+\begin{figure}[h]
+\centering\includegraphics[width=.94\linewidth]{layouts.pdf}
+\caption{All four maximizing layouts for $N=20$, up to reflection. Squares are protected endpoints.}
+\end{figure}
+\noindent The coordinates, in the same order as the figure, are
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+A&0, 1, 2, 3, 4, 10, 12, 14, 21, 29, 36, 43, 48, 51, 56, 61, 66, 67, 71, 72\\
+B&0, 1, 2, 3, 6, 7, 12, 13, 19, 26, 33, 40, 47, 54, 61, 62, 69, 70, 71, 72\\
+C&0, 1, 2, 3, 10, 12, 13, 15, 41, 43, 45, 47, 49, 51, 63, 64, 67, 68, 71, 72\\
+D&0, 1, 2, 4, 5, 8, 13, 16, 20, 27, 34, 41, 48, 55, 61, 62, 65, 70, 71, 72.
+\end{tabular}
+\end{center}
+Layout A achieves all 72 positive separations even after any one of its eighteen interior sites fails. Relative to 66 in \cite{kp}, the increase in physical span at fixed spacing unit is $6/66=9.09\%$. None of these layouts can tolerate \emph{every} two-site failure. Losses at 1 and $L-1$ always remove lag $L-1$.
+
+\subsection*{More than one failure}
+Let each interior receiver be unavailable independently with probability $p$. For a design $S$ write $c_k$ for the number of sets of $k$ failed interior sites leaving every lag available. Enumerating subsets gives the exact survival law
+\[
+ \Pr(\text{complete})=\sum_{k=0}^{18}c_k p^k(1-p)^{18-k}.
+\]
+For A through D, $c_0=1$, $c_1=18$ and $c_k=0$ for $k\ge5$. The remaining coefficients are
+\[
+\begin{array}{c|rrrr}
+ &\mathrm{A}&\mathrm{B}&\mathrm{C}&\mathrm{D}\\\hline
+ c_2&56&53&58&52\\
+ c_3&28&27&25&24\\
+ c_4&3&0&0&0
+\end{array}
+\]
+A dominates B and D coefficient by coefficient. Subtracting C from A gives $p^2(1-p)^{14}(-2+7p-2p^2)$. Thus among the four, C gives the highest survival for $0<p<(7-\sqrt{33})/4$ and A above that threshold up to $p<1$. This distinction depends on independence and on retaining \emph{every} lag. Partial coverage may still support a useful estimator.
+
+\newpage
+\section{The cost of a fixed physical footprint}
+To distinguish coverage from angular accuracy, consider two uncorrelated narrowband sources and an array after one known interior failure. Set $u=\sin\theta$, measured from broadside, and write the active positions $x_j$ in half-wavelengths. Let $a_j(u)=\exp(i\pi x_j u)$ and
+\[
+ R=\sum_{\ell=1}^2 p_\ell a(u_\ell)a(u_\ell)^*+\nu I .
+\]
+Take $T=128$ independent, zero-mean circular complex Gaussian snapshots of covariance $R$. We evaluate at $p_1=p_2=\nu=1$ and $u_2-u_1=0.008$. All five parameters $(u_1,u_2,p_1,p_2,\nu)$ are unknown. With $R_i$ denoting the corresponding derivative, use the information matrix \cite[Eq.~15]{wn}
+\[
+ I_{ij}^{\rm F}=T\Re\operatorname{tr}(R^{-1}R_iR^{-1}R_j),
+ \qquad b=\sqrt{\tfrac12\big[((I^{\rm F})^{-1})_{11}+((I^{\rm F})^{-1})_{22}\big]} .
+\]
+Here $b$ bounds the root mean squared error averaged over the two directions for locally unbiased estimation. A common shift in $u$ conjugates the covariance and all derivatives by a diagonal unitary. This permits using a zero midpoint. Reflection leaves the averaged bound unchanged.
+
+For each integer aperture take the smallest worst-failure $b$ among robust layouts. Repeat with all positions multiplied by $66/L$ before computing the information. This compares physical lengths held fixed, outside the original integer-grid constraint.
+\begin{table}[h]
+\centering\small
+\caption{All 156,001 robust classes in the range. Columns 3 and 4 report $10^6\min_S\max_v b(S\setminus\{v\})$. Smaller is better.}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$&Classes&Fixed spacing unit&Fixed length\\
+\midrule
+66&122,098&781.30&781.30\\
+67&27,323&761.60&785.74\\
+68&5,496&740.59&787.96\\
+69&927&723.13&792.69\\
+70&130&705.00&795.97\\
+71&23&699.70&813.78\\
+72&4&691.18&827.14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $L=72$, B minimizes the worst-case root bound in both comparisons. The full-length minimum is $11.53\%$ lower than the best at 66. The compressed minimum is $5.87\%$ higher. This reversal holds at the stated separation and noise level. Only layouts spanning 66 through 72 integer units were compared. The geometry with the smallest bound need not perform best under a particular estimator.
+
+\newpage
+\section{A two-source experiment}
+Denote by J the twenty-site layout from Table 6 of \cite{kp}, and by F the minimizer of the criterion in Section 4 at aperture 66. The two layouts are
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+J&0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 24, 26, 39, 41, 53, 54, 65, 66\\
+F&0, 1, 2, 3, 4, 5, 21, 25, 26, 35, 36, 46, 51, 52, 57, 58, 63, 64, 65, 66.
+\end{tabular}
+\end{center}
+J has the largest worst-case bound among all 122,098 classes at 66, so using it alone would exaggerate the advantage. Layout A was the first span-72 example in our initial search. The supplementary files label J, F, A and B as J66, B66, N72 and B72 respectively.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.99\linewidth]{comparison.pdf}
+\caption{Information and simulation under one known failure. Panel (a) reports the root bounds in Table 2. Panel (b) shows simulated coarray MUSIC performance on the original spacing grid. Phase errors have standard deviation $10^\circ$ per receiver.}
+\end{figure}
+
+In a first sweep at separation 0.016 the equal-power, 0 dB case saturated. J, A and compressed A all resolved both sources in every trial. We therefore used fresh random draws at the more challenging 0.008 separation, about $0.46^\circ$ near broadside. The closer setting was selected after the sweep. The per-source signal-to-noise ratio is 0 dB except where noted. The midpoint is uniform in $[-0.35,0.35]$. For each of the eighteen interior failure ranks, ordered from the left, we generated 128 paired trials, sharing the signals, directions and noise across layouts.
+
+We estimated spatial covariance by averaging sample covariance entries with the same signed separation. The resulting Hermitian Toeplitz matrix of order $L+1$ has the two dominant absolute eigenvalues used for the signal subspace. This gives the same projector as smoothing the virtual subarrays \cite{wn}. We chose the two highest local maxima of the MUSIC spectrum on the visible part of an 8192-point Fourier grid, assuming two sources. Both sorted estimates must be within 0.002 in $u$ of their targets. The peak search uses no knowledge of the true midpoint.
+
+\newpage
+\begin{table}[t]
+\centering\small
+\caption{Percentage of 2,304 paired trials resolving both sources in each condition. Phase perturbations were fixed during a trial and unmodeled in reconstruction. The last column lowers the second source by 6 dB with no phase errors.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Layout & Physical span & Calibrated & Phase errors & Unequal powers\\
+\midrule
+J&66&43.19&2.52&2.47\\
+F&66&65.54&4.08&3.04\\
+A&72&93.75&25.39&17.27\\
+B&72&84.33&12.46&10.46\\
+A compressed&66&83.94&10.03&5.95\\
+B compressed&66&66.80&3.73&3.47\\
+\bottomrule
+\end{tabular}
+\end{table}
+Compared with F, A gained $28.21\pm2.10$ percentage points in calibrated trials. B gained $18.79\pm2.34$ points. Compressed B gained only $1.26\pm2.55$ points. These are pointwise intervals of 1.96 paired standard errors, stratified by failure rank. With paired outcome difference $D_{rj}\in\{-1,0,1\}$ for rank $r$ and trial $j$, we use $\widehat{\mathrm{SE}}^2=\sum_r s_r^2/(128\cdot18^2)$ with $s_r^2$ the within-rank sample variance. The intervals describe Monte Carlo uncertainty at the chosen settings. They do not account for selection of the separation or changing the propagation model.
+
+With independent Gaussian phase offsets of standard deviation $10^\circ$ applied to the signal on each channel, A fell to $25.39\%$. The two estimators in our initial sweep also differed widely. At separation 0.008, A resolved $92.97\%$ with coarray MUSIC and only $2.17\%$ with MUSIC applied directly to the physical covariance. The root information bound and a thresholded resolution probability answer different questions.
+
+\section{Validation and limitations}
+We obtained the same reflection classes at aperture 66 and 72 using a second enumeration. For 6 through 9 receivers, direct combinations and literal deletions reproduced the maximizing sets and all larger exclusions up to the pair bound. The main search traversed 349,219,497,830 recursive calls across 179 size and aperture pairs, including suboptimal lengths. A separate search maintains two masks for distances present once or more and twice or more, reduces reflection symmetry, and stops on the first valid witness. The second search found the same maxima from 11 to 21, using the integer bound to skip impossible apertures. The programs share the outer-distance argument. They do not constitute a formal proof in a proof assistant.
+
+\newpage
+\subsection*{Numerical controls}
+The information calculation ranks every class at each spacing using a rank-two inverse update. We checked the implementation against dense covariance inverses. Finite differences in the selected designs agreed with the analytical root bounds within $1.5\times10^{-9}$ relative error. For the six layouts and 18 failures, both estimators recovered both directions from the population covariance at the test separation. For 18 noisy examples, explicit spatial smoothing and the absolute-eigenvalue method gave projectors differing by less than $8.5\times10^{-14}$ in Frobenius norm. Direct steering-vector evaluation reproduced the Fourier search.
+
+All counts concern distinct integer sites on a line and a known, inactive interior receiver. Performance estimates use synthetic data with a known source count, independent signals and far-field steering. Finite bandwidth, receiver coupling, multipath and estimation of calibration parameters could change the ranking. In particular, shrinking the spacing unit in the footprint control may increase coupling. No hardware measurement is implied.
+
+\subsection*{Reproducibility}
+The accompanying directories contain the two search implementations, complete orientation lists, the integer Fourier test, receiver-deletion checks, and the signal experiments with seeds and per-trial errors. The program \texttt{verify.py} checks coverage and the stored witnesses. Establishing a negative result from scratch requires rerunning the enumerators. A short verification of the four listed layouts alone certifies feasibility at 72.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength\itemsep{1pt}
+\bibitem{lv} C.-L. Liu and P. P. Vaidyanathan, Optimizing minimum redundancy arrays for robustness, Asilomar Conference on Signals, Systems, and Computers (2018). \href{https://doi.org/10.1109/ACSSC.2018.8645482}{DOI 10.1109/ACSSC.2018.8645482}.
+\bibitem{kp} P. Kunchala and A. Patwari, A leap-on-success exhaustive search method to find optimal robust minimum redundancy arrays (RMRAs): New array configurations for sensor counts 11 to 20 (2025). \arx{2507.10706}.
+\bibitem{pr} A. Patwari, Sanjeeva Reddy S and G. Ramachandra Reddy, Discovering optimal robust minimum redundancy arrays (RMRAs) through exhaustive search and algebraic formulation of a new sub-optimal RMRA (2025). \arx{2512.24155}.
+\bibitem{zhu} D. Zhu et al., Double difference bases and thinned arrays with twofold redundancy, IEEE Trans. Antennas Propag. \textbf{65}, 7366--7371 (2017). \href{https://doi.org/10.1109/TAP.2017.2765738}{DOI 10.1109/TAP.2017.2765738}.
+\bibitem{wn} M. Wang and A. Nehorai, Coarrays, MUSIC, and the Cram\'er--Rao bound, IEEE Trans. Signal Process. \textbf{65} (2017). \arx{1605.03620}.
+\end{thebibliography}
+\endgroup
+\end{document}

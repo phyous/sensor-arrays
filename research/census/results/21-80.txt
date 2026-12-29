@@ -1,0 +1,1 @@
+N=21 L=80 calls=18039110189 finalists=430646 double=2 robust=0

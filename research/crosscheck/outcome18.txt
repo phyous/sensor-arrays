@@ -1,0 +1,20 @@
+N=18 L=77 found=0 nodes=161941238 cpu=0.5816
+N=18 L=76 found=0 nodes=161941238 cpu=0.5804
+N=18 L=75 found=0 nodes=161941238 cpu=0.5831
+N=18 L=74 found=0 nodes=161941238 cpu=0.5851
+N=18 L=73 found=0 nodes=161941238 cpu=0.5734
+N=18 L=72 found=0 nodes=161941238 cpu=0.5806
+N=18 L=71 found=0 nodes=161941238 cpu=0.5782
+N=18 L=70 found=0 nodes=161941238 cpu=0.5774
+N=18 L=69 found=0 nodes=161941238 cpu=0.5780
+N=18 L=68 found=0 nodes=161941238 cpu=0.5851
+N=18 L=67 found=0 nodes=161941238 cpu=0.5767
+N=18 L=66 found=0 nodes=161941238 cpu=0.5818
+N=18 L=65 found=0 nodes=161941238 cpu=0.5711
+N=18 L=64 found=0 nodes=161941229 cpu=0.5790
+N=18 L=63 found=0 nodes=161941229 cpu=0.5791
+N=18 L=62 found=0 nodes=161941181 cpu=0.5872
+N=18 L=61 found=0 nodes=161941181 cpu=0.5891
+N=18 L=60 found=0 nodes=161940924 cpu=0.5903
+S = 0 1 2 3 8 9 20 21 32 33 44 45 48 49 54 55 58 59
+N=18 L=59 found=1 nodes=18259957 cpu=0.0672

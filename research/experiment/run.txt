@@ -1,0 +1,7 @@
+primary {'J66_co': np.float64(1.0), 'J66_physical': np.float64(1.0), 'N72_co': np.float64(1.0), 'N72_physical': np.float64(1.0), 'N66_co': np.float64(1.0), 'N66_physical': np.float64(1.0)}
+small {'J66_co': np.float64(0.4154), 'J66_physical': np.float64(0.0022), 'N72_co': np.float64(0.9297), 'N72_physical': np.float64(0.0217), 'N66_co': np.float64(0.8069), 'N66_physical': np.float64(0.0035)}
+mid {'J66_co': np.float64(0.9909), 'J66_physical': np.float64(0.7799), 'N72_co': np.float64(1.0), 'N72_physical': np.float64(0.9913), 'N66_co': np.float64(1.0), 'N66_physical': np.float64(0.9158)}
+wide {'J66_co': np.float64(1.0), 'J66_physical': np.float64(1.0), 'N72_co': np.float64(1.0), 'N72_physical': np.float64(1.0), 'N66_co': np.float64(1.0), 'N66_physical': np.float64(1.0)}
+wider {'J66_co': np.float64(1.0), 'J66_physical': np.float64(1.0), 'N72_co': np.float64(1.0), 'N72_physical': np.float64(1.0), 'N66_co': np.float64(1.0), 'N66_physical': np.float64(1.0)}
+noisy {'J66_co': np.float64(0.9922), 'J66_physical': np.float64(0.6636), 'N72_co': np.float64(1.0), 'N72_physical': np.float64(0.974), 'N66_co': np.float64(0.9991), 'N66_physical': np.float64(0.8138)}
+phase {'J66_co': np.float64(0.9692), 'J66_physical': np.float64(0.9974), 'N72_co': np.float64(1.0), 'N72_physical': np.float64(1.0), 'N66_co': np.float64(0.9996), 'N66_physical': np.float64(0.9991)}

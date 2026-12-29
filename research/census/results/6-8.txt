@@ -1,0 +1,1 @@
+N=6 L=8 calls=2 finalists=1 double=0 robust=0

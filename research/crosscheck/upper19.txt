@@ -1,0 +1,7 @@
+N=19 L=75 found=0 nodes=1180174025 cpu=4.2555
+N=19 L=74 found=0 nodes=1180174025 cpu=4.2082
+N=19 L=73 found=0 nodes=1180174025 cpu=4.1850
+N=19 L=72 found=0 nodes=1180174016 cpu=4.1889
+N=19 L=71 found=0 nodes=1180174016 cpu=4.3893
+N=19 L=70 found=0 nodes=1180173962 cpu=4.8891
+N=19 L=69 found=0 nodes=1180173962 cpu=4.6052

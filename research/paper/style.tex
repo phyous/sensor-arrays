@@ -1,0 +1,42 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[letterpaper,hmargin=1.04in,top=1.00in,bottom=0.97in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,fancyhdr,caption}
+\definecolor{link}{HTML}{075B69}
+\usepackage[colorlinks=true,allcolors=link,linktoc=all,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={Philip Youssef and GPT 6.3 Astra}}
+\urlstyle{same}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\skip\footins}{14pt plus 2pt}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\scshape Philip Youssef and GPT 6.3 Astra}
+\fancyhead[LO]{\small\scshape \running}
+\renewcommand{\headrulewidth}{0.3pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\byline}[1]{\thispagestyle{plain}
+\begin{center}
+{\fontsize{21}{23.8}\selectfont\bfseries #1\par}
+\vspace{10pt}
+{\large Philip Youssef\enspace and\enspace GPT 6.3 Astra\textsuperscript{*}\par}
+\vspace{5pt}
+{\small 29 December 2026 \enspace$\cdot$\enspace Research draft for independent review\par}
+\end{center}
+\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{GPT 6.3 Astra is credited as the project's AI collaborator. The derivations, computations and draft are AI-assisted. Human review of the results and authorship is pending.}
+\endgroup}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}

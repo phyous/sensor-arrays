@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far can 20 receivers reach if one breaks? · Sensor Arrays</title>
+<meta name="description" content="Four layouts stretch a 20-receiver array from 66 to 72 units while preserving every spacing after any one interior failure. Try removing a receiver.">
+<meta name="theme-color" content="#08141c">
+<link rel="canonical" href="https://phyous.github.io/sensor-arrays/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://phyous.github.io/sensor-arrays/">
+<meta property="og:title" content="How far can 20 receivers reach if one breaks?">
+<meta property="og:description" content="Four layouts stretch a 20-receiver array from 66 to 72 units while preserving every spacing after any one interior failure. Try removing a receiver.">
+<meta property="og:image" content="https://phyous.github.io/sensor-arrays/preview.png">
+<meta property="og:image:alt" content="Arcs connect receivers on a line. Lit squares show the distances still available after a failure.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How far can 20 receivers reach if one breaks?">
+<meta name="twitter:description" content="Four layouts stretch a 20-receiver array from 66 to 72 units while preserving every spacing after any one interior failure. Try removing a receiver.">
+<meta name="twitter:image" content="https://phyous.github.io/sensor-arrays/preview.png">
+<meta name="twitter:image:alt" content="Arcs connect receivers on a line. Lit squares show the distances still available after a failure.">
+<meta name="citation_title" content="Maximum aperture of robust linear arrays with up to 21 receivers">
+<meta name="citation_author" content="Youssef, Philip">
+<meta name="citation_author" content="GPT 6.3 Astra">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://phyous.github.io/sensor-arrays/paper.pdf">
+<link rel="stylesheet" href="style.css">
+<script src="explore.js" defer></script>
+<noscript><style>.orbit{display:none}.chapters{padding-top:0}.chapter .hint{display:none}.narrative{display:block;max-width:680px}.chapter,.intro{min-height:auto;padding-block:48px}</style></noscript>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="ne" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 20 20"><path d="M10 2v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.1.8-.25.8-.56v-2.17c-3.26.71-3.95-1.39-3.95-1.39-.53-1.37-1.3-1.73-1.3-1.73-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.04 1.79 2.73 1.27 3.4.98.11-.76.41-1.27.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.5.12-3.1 0 0 .99-.32 3.22 1.2a11.4 11.4 0 0 1 5.86 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.6.24 2.8.12 3.1.75.82 1.21 1.87 1.21 3.15 0 4.5-2.74 5.49-5.35 5.78.42.36.79 1.08.79 2.18v3.22c0 .31.21.67.81.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+</svg>
+<a class="skip" href="#story">Skip to the explanation</a>
+<header id="top">
+  <div class="wrap bar">
+    <a href="#top" class="brand"><img width="38" height="38" alt="" src="mark.svg">Sensor Arrays</a>
+    <nav aria-label="Main"><a href="#story">The story</a><a href="#checks">Evidence</a><a href="paper.pdf">Paper <svg class="ic"><use href="#ne"/></svg></a><a href="https://github.com/phyous/sensor-arrays"><svg class="ic git"><use href="#gh"/></svg> GitHub</a></nav>
+  </div>
+</header>
+<main>
+<div class="sky">
+  <div class="narrative wrap">
+    <section class="intro" aria-labelledby="heading">
+      <div class="eyebrow"><span class="dash"></span>Signal processing</div>
+      <h1 id="heading">20 receivers.<br><em>72 distances.</em></h1>
+      <p>We found a way to space 20 antennas so they still cover every distance from 1 to 72 if any one in the middle breaks. A published layout reached 66. Those extra distances can help tell two nearby signals apart.</p>
+      <div class="actions"><a class="cta" href="#story">Try breaking one <svg class="ic"><use href="#down"/></svg></a><a class="link" href="paper.pdf">Paper <span>PDF</span> <svg class="ic"><use href="#ne"/></svg></a></div>
+      <div class="status"><span></span>Research draft · Awaiting independent review</div>
+    </section>
+    <figure class="orbit" aria-label="Arcs connect receivers on a line. Lit squares show the distances still available after a failure.">
+      <div class="stage">
+        <div class="picture"><canvas id="figure" width="1400" height="1160" role="img" aria-label="Arcs connect receivers on a line. Lit squares show the distances still available after a failure."></canvas></div>
+        <div class="guide">
+          <button type="button" class="run" aria-label="Pause animation"><svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg></button>
+          <div class="modes" role="group" aria-label="Layout"><button data-val="72" aria-pressed="true">Ours · 72</button><button data-val="66" aria-pressed="false">Earlier · 66</button></div>
+          <select id="remove" aria-label="Which receiver fails?"></select>
+        </div>
+        <figcaption class="note" aria-live="polite"></figcaption>
+      </div>
+    </figure>
+    <div class="chapters">
+      <section id="story" class="chapter"><div class="eyebrow"><span class="dash"></span>01 &nbsp; The idea</div>
+        <h2>Why the gaps matter.</h2><p>Imagine two radio transmitters on the horizon, almost in the same direction. How could you tell there are two?</p><p>A signal reaches one antenna a little before it reaches another. That tiny delay gives a clue to its direction. Different gaps between antennas give you different clues.</p><p>Follow the gold arch between two antennas. <strong>Each lit square below stands for a distance</strong> that at least one working pair can measure.</p></section>
+      <section id="step-2" class="chapter"><div class="eyebrow"><span class="dash"></span>02 &nbsp; The catch</div>
+        <h2>One break takes out 19 pairs.</h2><p>With 20 antennas there are 190 ways to make a pair. Every antenna belongs to 19 of them. If it dies, all 19 go with it.</p><p>We arranged the antennas so there’s always a backup pair for every gap, as long as the two ends stay on. <strong>Both ends are essential.</strong> Only they can make the longest gap.</p><p class="hint">Choose which antenna to turn off. Try an end to see which distances disappear.</p></section>
+      <section id="step-3" class="chapter"><div class="eyebrow"><span class="dash"></span>03 &nbsp; The result</div>
+        <h2>Six more gaps with the same 20 antennas.</h2><p>Put a mark at every whole number on a ruler. The earlier design puts its first antenna at 0 and its last at 66. Ours reaches 72. That’s <strong>9.1% more span</strong> with the same number of antennas.</p><p>Our search found four ways to reach 72, counting mirror images just once. It ruled out 73 and beyond under these rules. Add one more antenna and the limit jumps to 79.</p><p class="hint">Switch layouts. The ruler stays the same size, so you can see where the extra reach comes from.</p></section>
+    </div>
+  </div>
+</div>
+<section class="evidence" id="checks">
+  <div class="wrap split">
+    <div class="aside"><div class="eyebrow"><span class="dash"></span>Why it matters</div><h2>Could we hear two signals instead of one?</h2></div>
+    <div class="body"><p class="lead">In a computer test with two very close signals, our layout picked out both in 2,160 of 2,304 attempts. The published one managed 995.</p>
+      <p>We simulated two sources about 0.46° apart near straight ahead. One interior receiver was out. We used the same virtual signals and noise for each layout, with the receivers carefully calibrated.</p>
+<div class="scores" aria-label="Success rates in the close-signal simulation">
+  <div>Our example · 72 units <strong>93.75%</strong></div><i style="--w:93.75%"></i>
+  <div>Another strong design · 66 units <strong>65.54%</strong></div><i style="--w:65.54%"></i>
+  <div>Published example · 66 units <strong>43.19%</strong></div><i style="--w:43.19%"></i>
+</div>
+<p>We chose this harder test after the original three layouts all scored 100% on an easier one. We then generated fresh data. With 10° of typical phase error, our 93.75% dropped to <strong>25.39%</strong>. The choice of signal processing method also mattered.</p>
+<p>The extra reach takes extra room. When we squeezed the longer layouts into the old footprint, even the best of the four had a 5.87% worse theoretical error bound than the best shorter design. That bound concerns precision, a different question from the success rates above.</p>
+<p class="disclosure">These are simulations. Testing on real equipment would show how well the advantage survives errors in timing and interference between antennas.</p>
+    </div>
+  </div>
+</section>
+<section class="evidence">
+  <div class="wrap split">
+    <div class="aside"><div class="eyebrow"><span class="dash"></span>How we checked</div><h2>Why stop at 72?</h2></div>
+    <div class="body"><p class="lead">Showing a layout works is easy. Ruling out every longer layout took a search.</p>
+      <p>We tried positions on a line at whole-number marks, starting from the ends. If a partial layout could no longer cover some gap after a failure, we could skip every arrangement built on it.</p>
+<p>Two programs found the same limit. They share a key shortcut, so a mistake in it could affect both. Our <a href="https://github.com/phyous/sensor-arrays/tree/main/research/census">census</a> also lists 156,001 qualifying layouts from 66 through 72, counting each mirror pair once.</p>
+<details><summary>Check the 72-unit layout by hand</summary>
+<p>The marks we use are <strong>0, 1, 2, 3, 4, 10, 12, 14, 21, 29, 36, 43, 48, 51, 56, 61, 66, 67, 71, 72</strong>.</p>
+<p>Cross out any interior mark. Subtract each remaining number from every larger one. Your list of differences will still include every integer from 1 through 72. The <a href="https://github.com/phyous/sensor-arrays/blob/main/research/verify.py">checker</a> tests all 18 failures.</p></details>
+    </div>
+  </div>
+</section>
+<section id="paper" class="wrap split reading">
+  <div class="aside"><div class="eyebrow"><span class="dash"></span>Research draft</div><h2>Read the paper.</h2>
+    <p class="credit">Philip Youssef and GPT 6.3 Astra<br><span>AI collaborator · 29 December 2026</span></p>
+  </div>
+  <div class="materials">
+    <a href="paper.pdf"><span>Maximum aperture of robust linear arrays with up to 21 receivers <small>PDF · 8 pages</small></span><svg class="ic"><use href="#ne"/></svg></a>
+    <a href="https://github.com/phyous/sensor-arrays/tree/main/research"><span>Code, data and methods <small>GitHub</small></span><svg class="ic"><use href="#ne"/></svg></a>
+    <a href="verification.zip" download><span>Download the research files <small>ZIP</small></span><svg class="ic"><use href="#down"/></svg></a>
+    <a href="https://arxiv.org/pdf/2507.10706"><span>Kunchala and Patwari, Table 6 <small>Earlier work · arXiv</small></span><svg class="ic"><use href="#ne"/></svg></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img width="32" height="32" alt="" src="mark.svg">Sensor Arrays</a><span>AI-assisted research · Independent review pending</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

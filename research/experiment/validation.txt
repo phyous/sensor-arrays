@@ -1,0 +1,4 @@
+108 design/deletion cases. Population MUSIC resolved all, raw and virtual.
+largest relative error of finite-difference CRB 1.459661502778431e-09
+18 sample cases. Worst SS-MUSIC projector discrepancy (Frobenius) 8.402829170808565e-14
+worst direct vs FFT score discrepancy 7.815970093361102e-14
