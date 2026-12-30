@@ -26,7 +26,7 @@
 <meta name="citation_author" content="GPT 6.3 Astra">
 <meta name="citation_publication_date" content="2026/12/29">
 <meta name="citation_pdf_url" content="https://phyous.github.io/sensor-arrays/paper.pdf">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="explore.js" defer></script>
 <noscript><style>.orbit{display:none}.chapters{padding-top:0}.chapter .hint{display:none}.narrative{display:block;max-width:680px}.chapter,.intro{min-height:auto;padding-block:48px}</style></noscript>
 </head>
@@ -40,7 +40,7 @@
 <header id="top">
   <div class="wrap bar">
     <a href="#top" class="brand"><img width="38" height="38" alt="" src="mark.svg">Sensor Arrays</a>
-    <nav aria-label="Main"><a href="#story">The story</a><a href="#checks">Evidence</a><a href="paper.pdf">Paper <svg class="ic"><use href="#ne"/></svg></a><a href="https://github.com/phyous/sensor-arrays"><svg class="ic git"><use href="#gh"/></svg> GitHub</a></nav>
+    <nav aria-label="Main"><a href="#story">The story</a><a href="#checks">Evidence</a><a class="paper-link" href="paper.pdf" aria-label="Read the paper (PDF)">Paper <svg class="ic" aria-hidden="true"><use href="#ne"/></svg></a><a href="https://github.com/phyous/sensor-arrays"><svg class="ic git"><use href="#gh"/></svg> GitHub</a></nav>
   </div>
 </header>
 <main>
@@ -108,7 +108,7 @@
     <p class="credit">Philip Youssef and GPT 6.3 Astra<br><span>AI collaborator · 29 December 2026</span></p>
   </div>
   <div class="materials">
-    <a href="paper.pdf"><span>Maximum aperture of robust linear arrays with up to 21 receivers <small>PDF · 8 pages</small></span><svg class="ic"><use href="#ne"/></svg></a>
+    <a class="paper-link" href="paper.pdf"><span>Maximum aperture of robust linear arrays with up to 21 receivers <small>PDF · 8 pages</small></span><svg class="ic"><use href="#ne"/></svg></a>
     <a href="https://github.com/phyous/sensor-arrays/tree/main/research"><span>Code, data and methods <small>GitHub</small></span><svg class="ic"><use href="#ne"/></svg></a>
     <a href="verification.zip" download><span>Download the research files <small>ZIP</small></span><svg class="ic"><use href="#down"/></svg></a>
     <a href="https://arxiv.org/pdf/2507.10706"><span>Kunchala and Patwari, Table 6 <small>Earlier work · arXiv</small></span><svg class="ic"><use href="#ne"/></svg></a>
@@ -116,5 +116,16 @@
 </section>
 </main>
 <footer><div class="wrap"><a href="#top" class="brand"><img width="32" height="32" alt="" src="mark.svg">Sensor Arrays</a><span>AI-assisted research · Independent review pending</span><a href="#top">Back to top ↑</a></div></footer>
+<script type="module">
+  // A single sweep on entry keeps the paper visible without looping as people read.
+  if ('IntersectionObserver' in window) {
+    const papers = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('in-view', entry.intersectionRatio >= 0.3);
+      }
+    }, {threshold: 0.3});
+    document.querySelectorAll('.paper-link').forEach(link => papers.observe(link));
+  }
+</script>
 </body>
 </html>

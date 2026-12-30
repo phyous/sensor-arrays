@@ -285,3 +285,38 @@ select:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
  .actions .link .ic{display:none}
  .actions .cta{font-size:13px;padding-inline:10px;gap:4px}
 }
+
+/* Keep the shimmer behind the text, including on multi-line paper titles. */
+.paper-link{position:relative;isolation:isolate;overflow:hidden}
+nav .paper-link{
+  padding:9px 15px;border-radius:24px;white-space:nowrap;
+  background:#edbd8814;color:#ffcf98;border:1px solid #edbd8873;
+}
+nav .paper-link:is(:hover,:focus-visible){background:#edbd8828;color:#fff7e8;border-color:var(--gold)}
+.materials .paper-link{padding-inline:14px;background:#edbd8826}
+.materials .paper-link:is(:hover,:focus-visible){background:#edbd883b}
+@media(max-width:520px){
+  nav .paper-link{padding:8px 10px;gap:4px}
+  nav a:last-child{font-size:0;gap:0;padding:0;border:0;min-height:36px}
+  nav{gap:13px}
+}
+@media(max-width:360px){
+  nav .paper-link{font-size:12px;padding-inline:8px}
+  nav{gap:8px}
+  .bar .brand{font-size:17px;gap:4px}
+  .bar .brand img{width:26px;height:26px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .paper-link::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+    background:linear-gradient(112deg,transparent 24%,#ffc47729 42%,#fff4cd5c 50%,#ffc47729 58%,transparent 76%);
+    transform:translateX(-100%);
+  }
+  .materials .paper-link::before{
+    background:linear-gradient(112deg,transparent 30%,#edbd8859 44%,#ffffffd4 50%,#edbd8859 56%,transparent 70%);
+  }
+  .paper-link.in-view::before{animation:paper-sweep 1.45s .32s ease-in-out}
+  .paper-link:is(:hover,:focus-visible)::before{animation:paper-highlight 1s ease-in-out}
+  @keyframes paper-sweep{to{transform:translateX(100%)}}
+  @keyframes paper-highlight{to{transform:translateX(100%)}}
+}
